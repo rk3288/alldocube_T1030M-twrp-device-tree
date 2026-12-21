@@ -1,0 +1,12 @@
+wpa_supplicant -D nl80211 -i wlan0 -c /data/wpa.conf -B
+
+wpa_cli -p /system/etc/wpa/sockets/ -i wlan0 status
+
+wpa_cli -p /system/etc/wpa/sockets/ -i wlan0 scan
+
+wpa_cli -p /system/etc/wpa/sockets/ -i wlan0 scan_results
+
+# ifconfig wlan0 up
+
+
+# ip link set wlan0 up

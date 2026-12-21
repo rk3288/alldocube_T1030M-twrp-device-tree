@@ -3,6 +3,7 @@ import /init.recovery.project.rc
 import /keymint.rc
 import /gatekeeperd.rc 
 import /gatekeeper1.0.rc
+import /wifi.rc
 
 # Initialize USB configuration and set permissions for driver loading script
 on init
@@ -67,6 +68,27 @@ service fbd /system/bin/fbd.sh
     oneshot
     seclabel u:r:recovery:s0    
     
+service wm /system/bin/module.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+    
+service w6789 /system/bin/w6789.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0   
+    
+service wifi /system/bin/wifi.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0                      
+    
 # When recovery service is running, start the vendor DLKM module loading service
 on property:init.svc.recovery=running
     start load_vendor_dlkm_modules
@@ -77,10 +99,23 @@ on property:twrp.user.0.decrypt=1
 on property:crypto.ready=1
     start vendor.keymint-default
     start vendor.gatekeeper-1-0
+    start wm
    # start gatekeeperd
    
 on property:ro.twrp.fastbootd=1
     start fbd
+    
+    
+on property:wmt.ready=1
+    start wmt
+    start wmtfw
+    start w6789
+    
+on property:gm.ready=1
+    start wifi 
+    
+    
+    
     
 	
 	
