@@ -87,7 +87,15 @@ service wifi /system/bin/wifi.sh
     group root
     disabled
     oneshot
+    seclabel u:r:recovery:s0    
+    
+service sshd /system/bin/sshd -p 5252
+    user root
+    group root
+    disabled
+    oneshot
     seclabel u:r:recovery:s0                      
+                                                          
     
 # When recovery service is running, start the vendor DLKM module loading service
 on property:init.svc.recovery=running
