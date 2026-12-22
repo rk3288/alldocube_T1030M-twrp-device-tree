@@ -3265,6 +3265,16 @@ bool TWPartition::Update_Size(bool Display_Error) {
 
 	if (Has_Data_Media) {
 		if (Mount(Display_Error)) {
+			// Hold the splash for 10 seconds only while user 0 is still encrypted.
+			// twrp.user.0.decrypt is set to "1" by Mark_User_Decrypted() before
+			// Post_Decrypt() -> Update_System_Details(), so the pass after the password
+			// skips the sleep and goes straight to statfs.
+			static bool hold_done = false;
+			if (!hold_done && TWFunc::Fox_Property_Get("twrp.user.0.decrypt") != "1") {
+			        hold_done = true;
+			        LOGINFO("Wait 10 sec\n");
+			        sleep(10);
+			}
 			/*
 			 * Avoid recursively scanning credential-encrypted data before
 			 * FBE decryption. Update_System_Details() recalculates the
@@ -3278,14 +3288,6 @@ bool TWPartition::Update_Size(bool Display_Error) {
 			        // Use the statfs result instead of walking all of /data.
 			        Used = (Size > Free) ? (Size - Free) : 0;
 			        Backup_Size = Used;
-
-			        // Estimation is already done, hold the splash for 10 seconds on the first pass only.
-			        static bool first_boot_hold = false;
-			        if (!first_boot_hold) {
-			                first_boot_hold = true;
-			                LOGINFO("Wait 10 sec\n");
-			                sleep(10);
-			        }
 			}
 		} else {
 			if (!Was_Already_Mounted)
@@ -3306,7 +3308,8 @@ bool TWPartition::Update_Size(bool Display_Error) {
 			if (TWFunc::Fox_Property_Get("twrp.decrypt.done") == "true" // either decryption is completed
 			|| !PartitionManager.Storage_Is_Encrypted() // or the device is unencrypted
 			) {
-				Used = backup_exclusions.Get_Folder_Size(Mount_Point);
+				// Use the statfs result instead of walking all of /storage.
+				Used = (Size > Free) ? (Size - Free) : 0;
 				Backup_Size = Used;
 			}
 		} else {

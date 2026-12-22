@@ -1,6 +1,6 @@
 #!/system/bin/sh
 start gatekeeperd
-sleep 20
+sleep 10
 umount -l /data
 sleep 1
 mount /data
