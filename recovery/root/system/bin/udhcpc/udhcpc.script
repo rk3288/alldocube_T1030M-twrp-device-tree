@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# udhcpc 事件脚本：只用 busybox 自带 applet，不依赖 ip/ifconfig 系统命令
+# udhcpc
 BB=./busybox
 
 [ -x "$BB" ] || BB=busybox
@@ -15,7 +15,7 @@ case "$1" in
     $BB route add default gw "$router" dev "$interface" 2>/dev/null \
       || $BB route add default gw "$router" 2>/dev/null
 
-    # DNS：优先用路由器下发的，其次阿里云
+    # DNS
     NS1=${dns:-223.5.5.5}
     NS2=${dns2:-223.6.6.6}
     if [ -w /etc/resolv.conf ] || [ ! -e /etc/resolv.conf ]; then

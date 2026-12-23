@@ -1,0 +1,2 @@
+echo 1 > /dev/wmtWifi
+echo WiFi已打开，若无效的话，请上传日志或检查你操作大概率有问题

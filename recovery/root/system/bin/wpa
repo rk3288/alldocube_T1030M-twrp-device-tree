@@ -6,6 +6,8 @@ wpa_cli -p /system/etc/wpa/sockets/ -i wlan0 scan
 
 wpa_cli -p /system/etc/wpa/sockets/ -i wlan0 scan_results
 
+/system/bin/set.sh
+
 # ifconfig wlan0 up
 
 

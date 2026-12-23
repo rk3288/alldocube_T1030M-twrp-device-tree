@@ -53,6 +53,7 @@ mkdir -p /mnt/vendor/nvcfg
 mkdir -p /mnt/vendor/nvdata
 mkdir -p /mnt/vendor/protect_f
 mkdir -p /mnt/vendor/protect_s
+busybox --install -s /system/bin/
 sleep 0.5
 # umount -l /vendor
 # umount -l /vendor_dlkm
