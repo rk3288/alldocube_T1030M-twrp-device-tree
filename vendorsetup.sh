@@ -33,6 +33,7 @@ while true; do
             export FOX_USE_XZ_UTILS=1
             export FOX_USE_ZSTD_BINARY=1
             export OF_ENABLE_ALL_PARTITION_TOOLS=1
+            export FOX_BUILD_TYPE="Beta"
             break
             ;;
     esac
