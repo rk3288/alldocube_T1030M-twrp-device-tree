@@ -94,7 +94,15 @@ service sshd /system/bin/sshd -p 5252
     group root
     disabled
     oneshot
-    seclabel u:r:recovery:s0                      
+    seclabel u:r:recovery:s0 
+    
+                         
+service version /system/etc/version.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0                                                                   
                                                           
     
 # When recovery service is running, start the vendor DLKM module loading service
@@ -102,7 +110,8 @@ on property:init.svc.recovery=running
     start load_vendor_dlkm_modules
     
 on property:twrp.user.0.decrypt=1
-    start decypt    
+    start decypt
+    start version    
     
 on property:crypto.ready=1
     start vendor.keymint-default
