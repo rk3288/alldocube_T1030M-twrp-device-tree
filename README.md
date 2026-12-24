@@ -76,6 +76,12 @@ keydate源码还有工作原理，请移步到keydate-gen分支
 - [x] 安全补丁级别自识别
 - [x] TypeC接口耳机播放音频
 - [x] USB声卡输出音频
+- [x] WiFi联网
+- [x] ssh
+- [x] sshd
+- [x] 无线adb
+- [x] 纯文本浏览器
+- [x] adb Fastboot电脑端，反向调试和刷机
 
 
 
