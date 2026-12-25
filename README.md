@@ -91,22 +91,42 @@ keydate源码还有工作原理，请移步到keydate-gen分支
 
 
 
-添加加快解密并进入速度的补丁
 
-如果您的设备被社区放弃支持——那 TWRP 会助力这个设备走向星辰大海。
 
-这机器上能解密的 TWRP，全网就这一份——别认错了大佬
+
 触摸补丁使用了[点击查看链接](https://github.com/rtyutechstudio/himax_twrp_sourcecode-patch)
 
 这twrp只认中国版刷机包 20240328 版本。国际版刷上去，要么开不了机，要么解不了密；想要解密，自己去刷国内版。
 
-当初一堆老外笑这事儿做不出来，AI 在这上面花了好多钱没折腾出来，最后是我做出来的。所以国际版为啥不行就别再问第二遍了——想解密，刷国内版。
+目前WiFi功能已实现，自己准备你的wpa.conf，放到sdcard或者/data，进入recovery之后解密data，在终端中输入
+```
+wpa
+```
+如果没有报错的话，就自动联网成功，如果是你把那个配置文件放到了/sdcard，那就终端中输入`wpa-sd`，联网只要没有什么报错，紧接着就直接回车，自动配置IP地址，然后他会问你是否启动sshd，启动的话你需要会用，默认是不启动的输入2回车就启动，
 
-Go learn your Chinese properly.
+想要电脑连接recovery的话，首先设备端连上WiFi之后，确保sshd启动了，然后在twrp终端中输入`ifconfig`然后找到wlan0查看第一个IP地址，记下来IP之后，电脑和设备连接的同一个路由器，确保这个。的情况下，电脑终端里输入
+```
+ssh 平板的IP -p 5252
+```
+第一次连接需要输入yes，然后就可以进入shell，TWRP连接电脑ssh把这个步骤反过来即可
 
-Want to decrypt? Go flash the Chinese firmware. International firmware isn't welcome here. I'm not wasting my time on international firmware support either — TWRP decryption simply doesn't work on it. No wonder you couldn't do it.
+网络ADB连接方式是首先连上网，插入数据线，确保电脑上连接平板，然后终端里输入
 
-Нужна расшифровка? Иди и прошивай китайскую прошивку. Международной прошивке здесь не место. Я тоже не собираюсь тратить время на её поддержку — расшифровка TWRP на ней просто не работает. Неудивительно, что у вас ничего не вышло.
+```
+adb tcpip 8888
+```
+端口号可以设成任意四位数，这时候，拔掉数据线，电脑终端里输入
+
+```
+adb connect 你的IP:8888
+```
+然后无需数据线即可连接,同样，在这种情况下也可以进入sideload，实现无线卡刷，目前无线fastbootd正在研究当中，ADB想要断开连接的话就在终端里输入
+```
+adb disconnect 你的IP加你的端口号
+```
+
+
+
 
 作者 QQ：3091329694
 电报 Telegram：[电报](t.me/debian8886)
